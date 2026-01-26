@@ -6,7 +6,6 @@ require (
 	github.com/jedib0t/go-pretty/v6 v6.7.8
 	github.com/spf13/cobra v1.10.2
 	github.com/spf13/viper v1.21.0
-	gitlab.com/n3s0/fgpm-exporter v0.0.0-20250721223235-a9f93e727f44
 )
 
 require (
