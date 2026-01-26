@@ -4,7 +4,7 @@ import (
 	"fmt"
 
 	"github.com/spf13/cobra"
-	"github.com/n3s0/fortios-itam-sync/http/fortios"
+	"github.com/n3s0/fortigate-itam-sync/http/fortios"
 )
 
 var runCmd = &cobra.Command{
