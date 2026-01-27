@@ -21,8 +21,14 @@ type Hosts struct {
 	ApiKey string `mapstructure:"apikey"`
 }
 
+type Netbox struct {
+	Url string `mapstructure:"url"`
+	ApiKey string `mapstructure:"apikey"`
+}
+
 type Config struct {
 	Hosts []Hosts `mapstructure:"hosts"`
+	Netbox Netbox `mapstructure:"netbox"`
 }
 
 var config Config

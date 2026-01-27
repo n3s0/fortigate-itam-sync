@@ -5,6 +5,7 @@ import (
 	"io"
 	"fmt"
 	"net/http"
+	"crypto/tls"
 )
 
 type SystemStatus struct {
@@ -45,7 +46,11 @@ func GetSystemStatus(host string, apiKey string) (SystemStatus, error) {
 	url := "api/v2/monitor/system/status"
 	target := fmt.Sprintf("%s/%s", host, url)
 
-	client := &http.Client{}
+	transport := &http.Transport{
+		TLSClientConfig: &tls.Config{InsecureSkipVerify: true},
+	}
+
+	client := &http.Client{Transport: transport}
 
 	req, err := http.NewRequest(http.MethodGet, target, nil)
 	if err != nil {
@@ -81,8 +86,12 @@ func GetSystemFirmware(host string, apiKey string) (SystemFirmware, error) {
 	url := "api/v2/monitor/system/firmware"
 	target := fmt.Sprintf("%s/%s", host, url)
 	
-	client := &http.Client{}
+	transport := &http.Transport{
+		TLSClientConfig: &tls.Config{InsecureSkipVerify: true},
+	}
 
+	client := &http.Client{Transport: transport}
+	
 	req, err := http.NewRequest(http.MethodGet, target, nil)
 	if err != nil {
 		return SystemFirmware{}, fmt.Errorf("Request creation failed: %v", err)

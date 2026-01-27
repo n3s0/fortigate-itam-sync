@@ -8,7 +8,7 @@ import (
 )
 
 type NetboxDevices struct {
-	count int `json:"count"`	
+	Count int `json:"count"`	
 	Next string `json:"next"`
 	Previous string `json:"previous"`
 	Results []NetboxDevicesResults `json:"results"`
@@ -27,13 +27,13 @@ type NetboxDevicesResultsPlatform struct {
 }
 
 type NetboxPlatforms struct {
-	count int `json:"count"`	
+	Count int `json:"count"`	
 	Next string `json:"next"`
 	Previous string `json:"previous"`
-	Results []NetboxPlaformsResults `json:"results"`
+	Results []PlatformResults `json:"results"`
 }
 
-type NetboxPlatformsResults struct {
+type PlatformResults struct {
 	Id int `json:"id"`
 	Name string `json:"name"`
 }
